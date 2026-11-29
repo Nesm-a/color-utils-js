@@ -1,0 +1,13 @@
+const assert = require("assert");
+const c = require("./color");
+assert.deepStrictEqual(c.hexToRgb("#fff"), [255, 255, 255]);
+assert.deepStrictEqual(c.hexToRgb("1e90ff"), [30, 144, 255]);
+assert.throws(() => c.hexToRgb("#12"));
+assert.strictEqual(c.rgbToHex(30, 144, 255), "#1e90ff");
+assert.strictEqual(c.rgbToHex(300, -5, 0), "#ff0000");
+assert.deepStrictEqual(c.rgbToHsl(255, 0, 0), [0, 100, 50]);
+assert.deepStrictEqual(c.rgbToHsl(128, 128, 128), [0, 0, 50]);
+assert.strictEqual(c.contrast("#000", "#fff"), 21);
+assert.strictEqual(c.contrast("#777", "#777"), 1);
+assert.strictEqual(c.mix("#000000", "#ffffff"), "#808080");
+console.log("ok");
